@@ -9,6 +9,8 @@ import net.mohammed.firstmod.block.ModBlocks;
 import net.mohammed.firstmod.block.custom.BlueSapphireLampBlock;
 import net.mohammed.firstmod.item.ModItems;
 
+import java.util.Optional;
+
 public class ModModelProvider extends FabricModelProvider {
     public ModModelProvider(FabricDataOutput output) {
         super(output);
@@ -65,6 +67,10 @@ public class ModModelProvider extends FabricModelProvider {
 
         // Added Hammer here
         itemModelGenerator.register(ModItems.BLUE_SAPPHIRE_HAMMER, Models.HANDHELD);
+        // Spawn egg (uses the vanilla egg shape, colored in ModItems)
+        itemModelGenerator.register(ModItems.RAFEEK_SPAWN_EGG,
+                new Model(Optional.of(Identifier.ofVanilla("item/template_spawn_egg")), Optional.empty()));
+
         // Add armor
         itemModelGenerator.registerArmor(((ArmorItem) ModItems.BLUE_SAPPHIRE_LEGGINGS));
         itemModelGenerator.registerArmor(((ArmorItem) ModItems.BLUE_SAPPHIRE_BOOTS));

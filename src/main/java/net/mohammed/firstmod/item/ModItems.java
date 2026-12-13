@@ -6,10 +6,12 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 import net.mohammed.firstmod.FirstMod;
+import net.mohammed.firstmod.entity.ModEntities;
 import net.mohammed.firstmod.item.custom.ChiselItem;
 import net.mohammed.firstmod.item.custom.HammerItem;
 import net.mohammed.firstmod.item.custom.ModArmorItem;
 import net.mohammed.firstmod.item.custom.SuperBowItem;
+import net.mohammed.firstmod.painting.ModPaintings;
 
 public class ModItems {
     // --- INGREDIENTS ---
@@ -70,6 +72,10 @@ public class ModItems {
             new SuperBowItem(new Item.Settings().maxDamage(1000))); // Boosted durability for a "Super" bow
 
 
+    // --- SPAWN EGGS ---
+    public static final Item RAFEEK_SPAWN_EGG = registerItem("rafeek_spawn_egg",
+            new SpawnEggItem(ModEntities.RAFEEK, 0x1A181C, 0xC026E0, new Item.Settings())); // Black with purple spots
+
     // --- REGISTRATION HELPER ---
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of(FirstMod.MOD_ID, name), item);
@@ -105,6 +111,16 @@ public class ModItems {
             fabricItemGroupEntries.add(BLUE_SAPPHIRE_LEGGINGS);
             fabricItemGroupEntries.add(BLUE_SAPPHIRE_BOOTS);
             fabricItemGroupEntries.add(SUPER_BOW);
+        });
+
+        // Add to Spawn Eggs Tab
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(fabricItemGroupEntries -> {
+            fabricItemGroupEntries.add(RAFEEK_SPAWN_EGG);
+        });
+
+        // Add to Functional Blocks Tab
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(fabricItemGroupEntries -> {
+            fabricItemGroupEntries.add(ModPaintings.createRafeekPainting());
         });
 
         // Add to Food Tab

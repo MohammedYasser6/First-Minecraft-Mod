@@ -7,6 +7,7 @@ import net.minecraft.potion.Potions; // <--- ADDED
 import net.mohammed.firstmod.block.ModBlocks;
 import net.mohammed.firstmod.component.ModDataComponentTypes;
 import net.mohammed.firstmod.effect.ModEffects;
+import net.mohammed.firstmod.entity.ModEntities;
 import net.mohammed.firstmod.item.ModItems;
 import net.mohammed.firstmod.potion.ModPotions;
 import net.mohammed.firstmod.util.HammerUsageEvent;
@@ -22,6 +23,7 @@ public class FirstMod implements ModInitializer {
 	public void onInitialize() {
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
+		ModEntities.registerModEntities();
 		ModDataComponentTypes.registerDataComponentTypes();
 
 		PlayerBlockBreakEvents.BEFORE.register(new HammerUsageEvent());

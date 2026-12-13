@@ -40,12 +40,12 @@ public class SuperBowItem extends BowItem {
         super.shoot(shooter, projectile, index, speed * 1.5F, divergence, yaw, target);
     }
 
-    // Adding 12.0 damage ensures it one-shots Zombies/Skeletons (20 HP)
+    // A full draw does about 18-28 damage, roughly 3x a normal bow
     @Override
     protected ProjectileEntity createArrowEntity(World world, LivingEntity shooter, ItemStack weaponStack, ItemStack projectileStack, boolean critical) {
         ProjectileEntity projectile = super.createArrowEntity(world, shooter, weaponStack, projectileStack, critical);
         if (projectile instanceof PersistentProjectileEntity arrow) {
-            arrow.setDamage(arrow.getDamage() + 12.0D);
+            arrow.setDamage(arrow.getDamage() + 2.0D);
         }
         return projectile;
     }

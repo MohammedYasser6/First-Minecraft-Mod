@@ -2,10 +2,15 @@ package net.mohammed.firstmod;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
+import net.mohammed.firstmod.entity.ModEntities;
+import net.mohammed.firstmod.entity.client.RafeekModel;
+import net.mohammed.firstmod.entity.client.RafeekRenderer;
 import net.mohammed.firstmod.effect.ModEffects;
 import net.mohammed.firstmod.util.ModModelPredicates;
 
@@ -19,6 +24,10 @@ public class FirstModClient implements ClientModInitializer {
         // Only register the bow animation here.
         // We removed the HudRenderCallback because the Mixin handles it now.
         ModModelPredicates.registerModelPredicates();
+
+        // Boss model and renderer
+        EntityModelLayerRegistry.registerModelLayer(RafeekModel.LAYER, RafeekModel::getTexturedModelData);
+        EntityRendererRegistry.register(ModEntities.RAFEEK, RafeekRenderer::new);
     }
 
     // Must be 'public static' so the Mixin can call it
