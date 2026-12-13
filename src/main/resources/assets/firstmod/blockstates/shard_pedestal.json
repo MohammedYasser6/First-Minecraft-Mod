@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "firstmod:block/shard_pedestal"
+    },
+    "filled=true": {
+      "model": "firstmod:block/shard_pedestal_filled"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "firstmod:block/corrupted_portal_ns"
+    },
+    "axis=z": {
+      "model": "firstmod:block/corrupted_portal_ew"
+    }
+  }
+}

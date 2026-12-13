@@ -2,12 +2,16 @@ package net.mohammed.firstmod;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.RenderLayer;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
+import net.mohammed.firstmod.block.ModBlocks;
+import net.mohammed.firstmod.client.CorruptedLandsSky;
 import net.mohammed.firstmod.entity.ModEntities;
 import net.mohammed.firstmod.entity.client.BoulderRenderer;
 import net.mohammed.firstmod.entity.client.MagusBoltRenderer;
@@ -38,6 +42,10 @@ public class FirstModClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.MAGUS_CRYSTAL, MagusCrystalRenderer::new);
         EntityRendererRegistry.register(ModEntities.MAGUS_BOLT, MagusBoltRenderer::new);
         EntityRendererRegistry.register(ModEntities.BOULDER, BoulderRenderer::new);
+
+        // The Corrupted Lands
+        CorruptedLandsSky.register();
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CORRUPTED_PORTAL, RenderLayer.getTranslucent());
     }
 
     // Must be 'public static' so the Mixin can call it

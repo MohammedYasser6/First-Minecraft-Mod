@@ -21,6 +21,7 @@ import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtHelper;
 import net.minecraft.particle.BlockStateParticleEffect;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.entry.RegistryEntry;
@@ -30,6 +31,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
@@ -65,6 +67,7 @@ public class RafeekEntity extends HostileEntity {
     private static final int DRAW_STAFF_TICKS = 40;   // Same length as the DRAW_STAFF animation
     private static final int ATTACK_HIT_DELAY = 10;   // The swing connects halfway through the animation
     private static final double HOVER_HEIGHT = 4.0;
+    private static final double ARENA_RADIUS = 30.0;
 
     // Messages to the client, so it knows which animation to play
     private static final byte STATUS_ATTACK = 100;
@@ -95,6 +98,8 @@ public class RafeekEntity extends HostileEntity {
     private int cantSeeTargetTicks;
     private int noPlayersTicks;
     private double groundY; // Floor height when he starts to float
+    @Nullable
+    private BlockPos home; // The middle of his arena. Empty when he came from a spawn egg
     @Nullable
     private RafeekPower currentPower;
     @Nullable
@@ -299,6 +304,34 @@ public class RafeekEntity extends HostileEntity {
         }
     }
 
+    // --- HIS ARENA ---
+
+    public void setHome(BlockPos home) {
+        this.home = home;
+    }
+
+    // True for every block that belongs to his arena
+    public boolean protects(BlockPos pos) {
+        return this.home != null && Math.abs(pos.getY() - this.home.getY()) <= 30
+                && Math.hypot(pos.getX() - this.home.getX(), pos.getZ() - this.home.getZ()) <= ARENA_RADIUS;
+    }
+
+    // Brings him back when he falls off or gets lured away
+    private void tickHome(ServerWorld world) {
+        if (this.home == null) {
+            return;
+        }
+        boolean fell = this.getY() < this.home.getY() - 6;
+        boolean tooFar = Math.hypot(this.getX() - this.home.getX(), this.getZ() - this.home.getZ()) > ARENA_RADIUS + 4;
+        if (fell || tooFar) {
+            world.spawnParticles(ParticleTypes.REVERSE_PORTAL, this.getX(), this.getBodyY(0.5), this.getZ(), 120, 0.8, 1.6, 0.8, 0.1);
+            this.getNavigation().stop();
+            this.setVelocity(Vec3d.ZERO);
+            this.requestTeleport(this.home.getX() + 0.5, this.home.getY(), this.home.getZ() + 0.5);
+            this.playSound(SoundEvents.ENTITY_ENDERMAN_TELEPORT, 2.0F, 0.6F);
+        }
+    }
+
     // --- TICKING ---
 
     @Override
@@ -321,6 +354,7 @@ public class RafeekEntity extends HostileEntity {
 
         tickState(world);
         tickReset();
+        tickHome(world);
         this.worldEffects.removeIf(effect -> effect.tick(this, world));
         this.bossBar.setPercent(this.getHealth() / this.getMaxHealth());
 
@@ -501,11 +535,15 @@ public class RafeekEntity extends HostileEntity {
     public void writeCustomDataToNbt(NbtCompound nbt) {
         super.writeCustomDataToNbt(nbt);
         nbt.putInt("FightState", this.getState().ordinal());
+        if (this.home != null) {
+            nbt.put("Home", NbtHelper.fromBlockPos(this.home));
+        }
     }
 
     @Override
     public void readCustomDataFromNbt(NbtCompound nbt) {
         super.readCustomDataFromNbt(nbt);
+        this.home = NbtHelper.toBlockPos(nbt, "Home").orElse(null);
         switch (RafeekState.byId(nbt.getInt("FightState"))) {
             case ARMORED -> setState(RafeekState.ARMORED);
             // His crystals are not saved, so phase 3 starts again: MAGUS switches to SHIELDED on low health

@@ -46,6 +46,22 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(ModItems.BLUE_SAPPHIRE), conditionsFromItem(ModItems.BLUE_SAPPHIRE))
                 .offerTo(exporter);
 
+        // Corrupted Eye (opens the portal to the Corrupted Lands)
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.TOOLS, ModItems.CORRUPTED_EYE)
+                .input(Items.ENDER_EYE)
+                .input(ModItems.BLUE_SAPPHIRE)
+                .input(Items.AMETHYST_SHARD)
+                .criterion(hasItem(Items.ENDER_EYE), conditionsFromItem(Items.ENDER_EYE))
+                .offerTo(exporter);
+
+        // Corrupted Bricks
+        ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CORRUPTED_BRICKS, 4)
+                .pattern("SS")
+                .pattern("SS")
+                .input('S', ModBlocks.CORRUPTED_STONE)
+                .criterion(hasItem(ModBlocks.CORRUPTED_STONE), conditionsFromItem(ModBlocks.CORRUPTED_STONE))
+                .offerTo(exporter);
+
         // Magus Staff (the core drops from Rafeek)
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModItems.MAGUS_STAFF)
                 .pattern("ACA")

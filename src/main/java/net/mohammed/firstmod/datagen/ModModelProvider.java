@@ -23,6 +23,15 @@ public class ModModelProvider extends FabricModelProvider {
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.BLUE_SAPPHIRE_DEEPSLATE_ORE);
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.RAW_BLUE_SAPPHIRE_BLOCK);
 
+        // --- CORRUPTED LANDS ---
+        // (the portal, pedestal and seal have hand-made files in resources/assets/firstmod)
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.CORRUPTED_STONE);
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.CORRUPTED_SOIL);
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.CRACKED_CORRUPTED_STONE);
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.CORRUPTED_BRICKS);
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.CORRUPTED_CRYSTAL);
+        blockStateModelGenerator.registerLog(ModBlocks.CORRUPTED_LOG).log(ModBlocks.CORRUPTED_LOG);
+
         // --- THE TEXTURE POOL ---
         BlockStateModelGenerator.BlockTexturePool sapphirePool =
                 blockStateModelGenerator.registerCubeAllModelTexturePool(ModBlocks.BLUE_SAPPHIRE_BLOCK);
@@ -58,6 +67,8 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.BEEF_SANDWICH, Models.GENERATED);
         itemModelGenerator.register(ModItems.CHISEL, Models.GENERATED);
         itemModelGenerator.register(ModItems.CORRUPTED_CORE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.CORRUPTED_EYE, Models.GENERATED);
+        itemModelGenerator.register(ModItems.CORRUPTED_SHARD, Models.GENERATED);
 
         // --- TOOLS (Held by Handle) ---
         itemModelGenerator.register(ModItems.BLUE_SAPPHIRE_PICKAXE, Models.HANDHELD);

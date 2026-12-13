@@ -1,0 +1,11 @@
+{
+  "type": "firstmod:corrupted_lands",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "firstmod:corrupted_lands",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "firstmod:corrupted_lands"
+    }
+  }
+}

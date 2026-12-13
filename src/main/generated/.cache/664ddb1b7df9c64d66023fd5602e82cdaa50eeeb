@@ -1,4 +1,12 @@
-// 1.21	2026-12-13T22:47:35.0133708	First Mod/World Gen and Paintings
+// 1.21	2026-12-13T23:15:30.1438369	First Mod/World Gen and Paintings
 04b9a3f20c77cfec1cad6e336e6aa8c7fcc603c0 data\firstmod\painting_variant\rafeek.json
+ad7f600c7805629a725f9a281d9ab7f07bfbfc08 data\firstmod\worldgen\placed_feature\crystal_spike.json
+cb155429f418df65d17bd40c1f01233858e5688c data\firstmod\worldgen\configured_feature\crystal_spike.json
+34550c3938666fb1f37848e5010bbfb0214ea783 data\firstmod\worldgen\placed_feature\spire.json
 daac3acf0a833b8bdb0e046a7bb3a73414ae5699 data\firstmod\worldgen\configured_feature\blue_sapphire_ore.json
+bc32f5b42a947f78dd7006af011529ef21b7de56 data\firstmod\worldgen\placed_feature\dead_tree.json
+caa8306070bbfbb0838bd0a3a373aeca6849e2c3 data\firstmod\worldgen\configured_feature\dead_tree.json
+3c1057888666fc962a699e09536c8ef790d7ca0c data\firstmod\worldgen\configured_feature\lava_fall.json
+6b082ad8f3c8f8c2ffbc2a954807d1a93ca26224 data\firstmod\worldgen\placed_feature\lava_fall.json
+a3fbe744f7892a621fc22294c59645c45192c583 data\firstmod\worldgen\configured_feature\spire.json
 aab30c3efd7c6ae8697652d4304ad98fbb448f0d data\firstmod\worldgen\placed_feature\blue_sapphire_ore_placed.json

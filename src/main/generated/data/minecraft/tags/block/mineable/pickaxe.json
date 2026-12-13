@@ -13,6 +13,10 @@
     "firstmod:blue_sapphire_trapdoor",
     "firstmod:blue_sapphire_pressure_plate",
     "firstmod:blue_sapphire_button",
-    "firstmod:blue_sapphire_lamp"
+    "firstmod:blue_sapphire_lamp",
+    "firstmod:corrupted_stone",
+    "firstmod:cracked_corrupted_stone",
+    "firstmod:corrupted_bricks",
+    "firstmod:corrupted_crystal"
   ]
 }

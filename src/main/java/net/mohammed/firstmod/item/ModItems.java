@@ -9,6 +9,7 @@ import net.minecraft.util.Rarity;
 import net.mohammed.firstmod.FirstMod;
 import net.mohammed.firstmod.entity.ModEntities;
 import net.mohammed.firstmod.item.custom.ChiselItem;
+import net.mohammed.firstmod.item.custom.CorruptedEyeItem;
 import net.mohammed.firstmod.item.custom.HammerItem;
 import net.mohammed.firstmod.item.custom.MagusStaffItem;
 import net.mohammed.firstmod.item.custom.ModArmorItem;
@@ -81,6 +82,13 @@ public class ModItems {
     public static final Item MAGUS_STAFF = registerItem("magus_staff",
             new MagusStaffItem(new Item.Settings().maxDamage(600).fireproof().rarity(Rarity.EPIC)));
 
+    // --- CORRUPTED LANDS ---
+    public static final Item CORRUPTED_EYE = registerItem("corrupted_eye",
+            new CorruptedEyeItem(new Item.Settings().rarity(Rarity.UNCOMMON)));
+
+    public static final Item CORRUPTED_SHARD = registerItem("corrupted_shard",
+            new Item(new Item.Settings().rarity(Rarity.RARE)));
+
     // --- SPAWN EGGS ---
     public static final Item RAFEEK_SPAWN_EGG = registerItem("rafeek_spawn_egg",
             new SpawnEggItem(ModEntities.RAFEEK, 0x1A181C, 0xC026E0, new Item.Settings())); // Black with purple spots
@@ -97,12 +105,14 @@ public class ModItems {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(fabricItemGroupEntries -> {
             fabricItemGroupEntries.add(BLUE_SAPPHIRE);
             fabricItemGroupEntries.add(RAW_BLUE_SAPPHIRE);
+            fabricItemGroupEntries.add(CORRUPTED_SHARD);
             fabricItemGroupEntries.add(CORRUPTED_CORE);
         });
 
         // Add to Tools Tab
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(fabricItemGroupEntries -> {
             fabricItemGroupEntries.add(CHISEL);
+            fabricItemGroupEntries.add(CORRUPTED_EYE);
             fabricItemGroupEntries.add(BLUE_SAPPHIRE_HAMMER);
             fabricItemGroupEntries.add(BLUE_SAPPHIRE_PICKAXE);
             fabricItemGroupEntries.add(BLUE_SAPPHIRE_AXE);

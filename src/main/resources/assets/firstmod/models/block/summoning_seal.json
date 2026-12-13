@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "firstmod:block/summoning_seal",
+    "side": "firstmod:block/corrupted_bricks",
+    "bottom": "firstmod:block/corrupted_bricks"
+  }
+}

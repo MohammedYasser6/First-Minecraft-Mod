@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "firstmod:throne_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 26,
+    "separation": 12,
+    "salt": 71626366
+  }
+}

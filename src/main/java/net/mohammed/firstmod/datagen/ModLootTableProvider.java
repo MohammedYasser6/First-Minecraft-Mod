@@ -50,6 +50,14 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.BLUE_SAPPHIRE_SLAB, slabDrops(ModBlocks.BLUE_SAPPHIRE_SLAB));
         //lamp
         addDrop(ModBlocks.BLUE_SAPPHIRE_LAMP);
+
+        // --- CORRUPTED LANDS ---
+        addDrop(ModBlocks.CORRUPTED_STONE);
+        addDrop(ModBlocks.CORRUPTED_SOIL);
+        addDrop(ModBlocks.CRACKED_CORRUPTED_STONE);
+        addDrop(ModBlocks.CORRUPTED_BRICKS);
+        addDrop(ModBlocks.CORRUPTED_CRYSTAL);
+        addDrop(ModBlocks.CORRUPTED_LOG);
     }
 
     public LootTable.Builder multipleOreDrops(Block drop, Item item, float minDrops, float maxDrops) {

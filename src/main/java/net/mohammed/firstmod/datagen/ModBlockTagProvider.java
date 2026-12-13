@@ -36,6 +36,23 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 // Lamp
                 .add(ModBlocks.BLUE_SAPPHIRE_LAMP);
 
+        // Corrupted Lands
+        getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE)
+                .add(ModBlocks.CORRUPTED_STONE)
+                .add(ModBlocks.CRACKED_CORRUPTED_STONE)
+                .add(ModBlocks.CORRUPTED_BRICKS)
+                .add(ModBlocks.CORRUPTED_CRYSTAL);
+        getOrCreateTagBuilder(BlockTags.SHOVEL_MINEABLE)
+                .add(ModBlocks.CORRUPTED_SOIL);
+        getOrCreateTagBuilder(BlockTags.AXE_MINEABLE)
+                .add(ModBlocks.CORRUPTED_LOG);
+        getOrCreateTagBuilder(BlockTags.LOGS)
+                .add(ModBlocks.CORRUPTED_LOG);
+        // Bricks work too, because the portal on the other side is made of them
+        getOrCreateTagBuilder(ModTags.Blocks.CORRUPTED_PORTAL_FRAME)
+                .add(ModBlocks.BLUE_SAPPHIRE_BLOCK)
+                .add(ModBlocks.CORRUPTED_BRICKS);
+
         // 2. TIER REQUIREMENT: Needs Iron Tool
         // (Ensures the lamp drops nothing if mined by hand/wood)
         getOrCreateTagBuilder(BlockTags.NEEDS_IRON_TOOL)
