@@ -46,6 +46,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(ModItems.BLUE_SAPPHIRE), conditionsFromItem(ModItems.BLUE_SAPPHIRE))
                 .offerTo(exporter);
 
+        // Magus Staff (the core drops from Rafeek)
+        ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModItems.MAGUS_STAFF)
+                .pattern("ACA")
+                .pattern("GBG")
+                .pattern(" B ")
+                .input('C', ModItems.CORRUPTED_CORE)
+                .input('A', Items.AMETHYST_SHARD)
+                .input('G', Items.GOLD_INGOT)
+                .input('B', Items.BLAZE_ROD)
+                .criterion(hasItem(ModItems.CORRUPTED_CORE), conditionsFromItem(ModItems.CORRUPTED_CORE))
+                .offerTo(exporter);
+
         // Beef Sandwich
         ShapedRecipeJsonBuilder.create(RecipeCategory.FOOD, ModItems.BEEF_SANDWICH)
                 .pattern(" B ")

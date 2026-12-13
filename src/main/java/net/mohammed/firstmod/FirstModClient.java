@@ -9,6 +9,10 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
 import net.mohammed.firstmod.entity.ModEntities;
+import net.mohammed.firstmod.entity.client.BoulderRenderer;
+import net.mohammed.firstmod.entity.client.MagusBoltRenderer;
+import net.mohammed.firstmod.entity.client.MagusCrystalModel;
+import net.mohammed.firstmod.entity.client.MagusCrystalRenderer;
 import net.mohammed.firstmod.entity.client.RafeekModel;
 import net.mohammed.firstmod.entity.client.RafeekRenderer;
 import net.mohammed.firstmod.effect.ModEffects;
@@ -28,6 +32,12 @@ public class FirstModClient implements ClientModInitializer {
         // Boss model and renderer
         EntityModelLayerRegistry.registerModelLayer(RafeekModel.LAYER, RafeekModel::getTexturedModelData);
         EntityRendererRegistry.register(ModEntities.RAFEEK, RafeekRenderer::new);
+
+        // Things he uses in the fight
+        EntityModelLayerRegistry.registerModelLayer(MagusCrystalModel.LAYER, MagusCrystalModel::getTexturedModelData);
+        EntityRendererRegistry.register(ModEntities.MAGUS_CRYSTAL, MagusCrystalRenderer::new);
+        EntityRendererRegistry.register(ModEntities.MAGUS_BOLT, MagusBoltRenderer::new);
+        EntityRendererRegistry.register(ModEntities.BOULDER, BoulderRenderer::new);
     }
 
     // Must be 'public static' so the Mixin can call it

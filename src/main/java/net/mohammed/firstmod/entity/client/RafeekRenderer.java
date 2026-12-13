@@ -27,6 +27,7 @@ public class RafeekRenderer extends MobEntityRenderer<RafeekEntity, RafeekModel>
                 return GLOW;
             }
         });
+        addFeature(new RafeekShieldFeature(this));
     }
 
     @Override

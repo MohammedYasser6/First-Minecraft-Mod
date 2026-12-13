@@ -42,7 +42,8 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
         // Unbreaking and Mending
         getOrCreateTagBuilder(ItemTags.DURABILITY_ENCHANTABLE)
                 .add(ModItems.SUPER_BOW)
-                .add(ModItems.CHISEL);
+                .add(ModItems.CHISEL)
+                .add(ModItems.MAGUS_STAFF);
 
         // --- GAMEPLAY MECHANICS ---
 

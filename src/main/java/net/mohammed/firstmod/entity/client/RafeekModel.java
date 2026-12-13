@@ -100,10 +100,32 @@ public class RafeekModel extends SinglePartEntityModel<RafeekEntity> {
             rightArm.pitch -= step * 0.7F;
         }
 
+        // --- FLOATING BEHIND HIS SHIELD ---
+        float tickDelta = animationProgress - entity.age;
+        float floating = entity.getFloatPose(tickDelta);
+        rightLeg.pitch += 0.45F * floating;
+        leftLeg.pitch += 0.20F * floating;
+        leftArm.roll -= 0.9F * floating;
+        rightArm.roll += 0.35F * floating;
+        cape.pitch += (0.35F + MathHelper.sin(animationProgress * 0.15F) * 0.12F) * floating;
+
+        // --- STUNNED (down on his knees) ---
+        float kneeling = entity.getKneelPose(tickDelta);
+        root.pivotY += 8.0F * kneeling;
+        rightLeg.pitch += 1.35F * kneeling;
+        leftLeg.pitch += 1.35F * kneeling;
+        rightCoat.pitch += 0.9F * kneeling;
+        leftCoat.pitch += 0.9F * kneeling;
+        cape.pitch += 0.5F * kneeling;
+        body.pitch += 0.45F * kneeling;
+        head.pitch = MathHelper.lerp(kneeling, head.pitch, 0.6F + breath * 0.05F);
+        leftArm.pitch -= 0.5F * kneeling;
+
         // --- ACTIONS (added on top of the pose above) ---
         updateAnimation(entity.attackAnimation,
                 entity.hasStaff() ? RafeekAnimations.STAFF_STRIKE : RafeekAnimations.FIST_SLAM, animationProgress);
         updateAnimation(entity.drawStaffAnimation, RafeekAnimations.DRAW_STAFF, animationProgress);
+        updateAnimation(entity.powerAnimation, RafeekAnimations.forPower(entity.getAnimatedPower()), animationProgress);
     }
 
     public static TexturedModelData getTexturedModelData() {

@@ -57,6 +57,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.RAW_BLUE_SAPPHIRE, Models.GENERATED);
         itemModelGenerator.register(ModItems.BEEF_SANDWICH, Models.GENERATED);
         itemModelGenerator.register(ModItems.CHISEL, Models.GENERATED);
+        itemModelGenerator.register(ModItems.CORRUPTED_CORE, Models.GENERATED);
 
         // --- TOOLS (Held by Handle) ---
         itemModelGenerator.register(ModItems.BLUE_SAPPHIRE_PICKAXE, Models.HANDHELD);
@@ -67,6 +68,7 @@ public class ModModelProvider extends FabricModelProvider {
 
         // Added Hammer here
         itemModelGenerator.register(ModItems.BLUE_SAPPHIRE_HAMMER, Models.HANDHELD);
+        itemModelGenerator.register(ModItems.MAGUS_STAFF, Models.HANDHELD);
         // Spawn egg (uses the vanilla egg shape, colored in ModItems)
         itemModelGenerator.register(ModItems.RAFEEK_SPAWN_EGG,
                 new Model(Optional.of(Identifier.ofVanilla("item/template_spawn_egg")), Optional.empty()));

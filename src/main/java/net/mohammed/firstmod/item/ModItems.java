@@ -5,10 +5,12 @@ import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.Rarity;
 import net.mohammed.firstmod.FirstMod;
 import net.mohammed.firstmod.entity.ModEntities;
 import net.mohammed.firstmod.item.custom.ChiselItem;
 import net.mohammed.firstmod.item.custom.HammerItem;
+import net.mohammed.firstmod.item.custom.MagusStaffItem;
 import net.mohammed.firstmod.item.custom.ModArmorItem;
 import net.mohammed.firstmod.item.custom.SuperBowItem;
 import net.mohammed.firstmod.painting.ModPaintings;
@@ -72,6 +74,13 @@ public class ModItems {
             new SuperBowItem(new Item.Settings().maxDamage(1000))); // Boosted durability for a "Super" bow
 
 
+    // --- RAFEEK'S REWARDS ---
+    public static final Item CORRUPTED_CORE = registerItem("corrupted_core",
+            new Item(new Item.Settings().fireproof().rarity(Rarity.EPIC)));
+
+    public static final Item MAGUS_STAFF = registerItem("magus_staff",
+            new MagusStaffItem(new Item.Settings().maxDamage(600).fireproof().rarity(Rarity.EPIC)));
+
     // --- SPAWN EGGS ---
     public static final Item RAFEEK_SPAWN_EGG = registerItem("rafeek_spawn_egg",
             new SpawnEggItem(ModEntities.RAFEEK, 0x1A181C, 0xC026E0, new Item.Settings())); // Black with purple spots
@@ -88,6 +97,7 @@ public class ModItems {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(fabricItemGroupEntries -> {
             fabricItemGroupEntries.add(BLUE_SAPPHIRE);
             fabricItemGroupEntries.add(RAW_BLUE_SAPPHIRE);
+            fabricItemGroupEntries.add(CORRUPTED_CORE);
         });
 
         // Add to Tools Tab
@@ -111,6 +121,7 @@ public class ModItems {
             fabricItemGroupEntries.add(BLUE_SAPPHIRE_LEGGINGS);
             fabricItemGroupEntries.add(BLUE_SAPPHIRE_BOOTS);
             fabricItemGroupEntries.add(SUPER_BOW);
+            fabricItemGroupEntries.add(MAGUS_STAFF);
         });
 
         // Add to Spawn Eggs Tab

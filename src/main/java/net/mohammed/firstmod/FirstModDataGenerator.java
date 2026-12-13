@@ -19,6 +19,7 @@ public class FirstModDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModModelProvider::new);
 		pack.addProvider(ModRecipeProvider::new);
 		pack.addProvider(ModItemTagProvider::new);
+		pack.addProvider(ModEntityTagProvider::new);
 		pack.addProvider(ModWorldGenerator::new);
 	}
 
