@@ -10,6 +10,7 @@ import net.mohammed.firstmod.effect.ModEffects;
 import net.mohammed.firstmod.item.ModItems;
 import net.mohammed.firstmod.potion.ModPotions;
 import net.mohammed.firstmod.util.HammerUsageEvent;
+import net.mohammed.firstmod.world.ModWorldGeneration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -27,6 +28,7 @@ public class FirstMod implements ModInitializer {
 
 		ModEffects.registerEffects();
 		ModPotions.registerPotions();
+		ModWorldGeneration.registerWorldGeneration();
 
 		// --- BREWING RECIPES ---
 		FabricBrewingRecipeRegistryBuilder.BUILD.register((builder) -> {

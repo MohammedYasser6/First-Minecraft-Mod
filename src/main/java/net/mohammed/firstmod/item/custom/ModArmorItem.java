@@ -18,7 +18,7 @@ public class ModArmorItem extends ArmorItem {
     @Override
     public void inventoryTick(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
         if(!world.isClient()) {
-            if(entity instanceof PlayerEntity player && hasFullSetOfArmorOn(player)) {
+            if(entity instanceof PlayerEntity player && hasCorrectArmorOn(getMaterial(), player)) {
                 evaluateArmorEffects(player);
             }
         }
@@ -31,17 +31,7 @@ public class ModArmorItem extends ArmorItem {
         player.addStatusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 200, 0, false, false, true));
     }
 
-    private boolean hasFullSetOfArmorOn(PlayerEntity player) {
-        ItemStack boots = player.getInventory().getArmorStack(0);
-        ItemStack leggings = player.getInventory().getArmorStack(1);
-        ItemStack chestplate = player.getInventory().getArmorStack(2);
-        ItemStack helmet = player.getInventory().getArmorStack(3);
-
-        return !helmet.isEmpty() && !chestplate.isEmpty()
-                && !leggings.isEmpty() && !boots.isEmpty();
-    }
-
-    // Optional: Add a check to ensure all pieces are from YOUR specific material
+    // True only if all four worn pieces are made of the given material
     private boolean hasCorrectArmorOn(RegistryEntry<ArmorMaterial> material, PlayerEntity player) {
         for (ItemStack armorStack : player.getInventory().armor) {
             if (!(armorStack.getItem() instanceof ArmorItem armorItem)) {

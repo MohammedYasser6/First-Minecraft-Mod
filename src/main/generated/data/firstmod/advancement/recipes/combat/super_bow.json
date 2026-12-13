@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_nether_star": {
+    "has_blue_sapphire": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:nether_star"
+            "items": "firstmod:blue_sapphire"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_nether_star"
+      "has_blue_sapphire"
     ]
   ],
   "rewards": {

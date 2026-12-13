@@ -195,8 +195,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .pattern(" SN")
                 .input('S', Items.STRING)
                 .input('B', ModItems.BLUE_SAPPHIRE)
-                .input('N', Items.NETHER_STAR)
-                .criterion(hasItem(Items.NETHER_STAR), conditionsFromItem(Items.NETHER_STAR))
+                .input('N', Items.STICK)
+                .criterion(hasItem(ModItems.BLUE_SAPPHIRE), conditionsFromItem(ModItems.BLUE_SAPPHIRE))
                 .offerTo(exporter);
 
     }

@@ -3,18 +3,13 @@ package net.mohammed.firstmod.item.custom;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.PersistentProjectileEntity;
-import net.minecraft.item.ArrowItem;
+import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.item.BowItem;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.stat.Stats;
-
 import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -37,48 +32,21 @@ public class SuperBowItem extends BowItem {
         }
     }
 
+    // The vanilla bow code handles firing, ammo and enchantments. We only change the stats.
+
+    // Arrows fly 1.5x faster (full draw is 4.5 instead of 3.0)
     @Override
-    public void onStoppedUsing(ItemStack stack, World world, LivingEntity user, int remainingUseTicks) {
-        if (user instanceof PlayerEntity playerEntity) {
-            boolean bl = playerEntity.getAbilities().creativeMode || stack.getEnchantments().getLevel(world.getRegistryManager().get(net.minecraft.registry.RegistryKeys.ENCHANTMENT).getEntry(net.minecraft.enchantment.Enchantments.INFINITY).get()) > 0;
-            ItemStack itemStack = playerEntity.getProjectileType(stack);
+    protected void shoot(LivingEntity shooter, ProjectileEntity projectile, int index, float speed, float divergence, float yaw, @Nullable LivingEntity target) {
+        super.shoot(shooter, projectile, index, speed * 1.5F, divergence, yaw, target);
+    }
 
-            if (!itemStack.isEmpty() || bl) {
-                int i = this.getMaxUseTime(stack, user) - remainingUseTicks;
-                float f = getPullProgress(i);
-                if (!((double)f < 0.1)) {
-                    if (!world.isClient) {
-                        ArrowItem arrowItem = (ArrowItem)(itemStack.getItem() instanceof ArrowItem ? itemStack.getItem() : Items.ARROW);
-                        PersistentProjectileEntity persistentProjectileEntity = arrowItem.createArrow(world, itemStack, playerEntity, stack);
-
-                        // --- SUPER STATS ---
-                        // f * 4.5f makes the arrow fly much faster (Vanilla is 3.0f)
-                        persistentProjectileEntity.setVelocity(playerEntity, playerEntity.getPitch(), playerEntity.getYaw(), 0.0F, f * 4.5F, 1.0F);
-
-                        // Adding 12.0 damage ensures it one-shots Zombies/Skeletons (20 HP)
-                        persistentProjectileEntity.setDamage(persistentProjectileEntity.getDamage() + 12.0D);
-
-                        if (f == 1.0F) {
-                            persistentProjectileEntity.setCritical(true);
-                        }
-
-                        stack.damage(1, playerEntity, LivingEntity.getSlotForHand(user.getActiveHand()));
-                        world.spawnEntity(persistentProjectileEntity);
-                    }
-
-                    world.playSound(null, playerEntity.getX(), playerEntity.getY(), playerEntity.getZ(),
-                            SoundEvents.ENTITY_ARROW_SHOOT, SoundCategory.PLAYERS, 1.0F, 1.0F / (world.getRandom().nextFloat() * 0.4F + 1.2F) + f * 0.5F);
-
-                    if (!bl && !playerEntity.getAbilities().creativeMode) {
-                        itemStack.decrement(1);
-                        if (itemStack.isEmpty()) {
-                            playerEntity.getInventory().removeOne(itemStack);
-                        }
-                    }
-
-                    playerEntity.incrementStat(Stats.USED.getOrCreateStat(this));
-                }
-            }
+    // Adding 12.0 damage ensures it one-shots Zombies/Skeletons (20 HP)
+    @Override
+    protected ProjectileEntity createArrowEntity(World world, LivingEntity shooter, ItemStack weaponStack, ItemStack projectileStack, boolean critical) {
+        ProjectileEntity projectile = super.createArrowEntity(world, shooter, weaponStack, projectileStack, critical);
+        if (projectile instanceof PersistentProjectileEntity arrow) {
+            arrow.setDamage(arrow.getDamage() + 12.0D);
         }
+        return projectile;
     }
 }

@@ -34,6 +34,11 @@ public class HammerUsageEvent implements PlayerBlockBreakEvents.Before {
                     return true;
                 }
 
+                // Only use the 3x3 effect on blocks the hammer is made for (not dirt, chests, etc.)
+                if (!mainHandItem.isSuitableFor(blockState)) {
+                    return true;
+                }
+
                 // 1. Calculate the 3x3 grid
                 // (We pass '1' as the range for a standard 3x3 area)
                 List<BlockPos> positions = HammerItem.getBlocksToBeDestroyed(1, pos, serverPlayer);
@@ -49,9 +54,9 @@ public class HammerUsageEvent implements PlayerBlockBreakEvents.Before {
                         continue;
                     }
 
-                    // Check if the block is valid (e.g., not Bedrock/Unbreakable)
+                    // Check if the block is valid (not unbreakable, and the hammer can actually mine it)
                     BlockState state = world.getBlockState(position);
-                    if (state.getHardness(world, position) >= 0) {
+                    if (state.getHardness(world, position) >= 0 && mainHandItem.isSuitableFor(state)) {
                         // tryBreakBlock ensures drops, stats, and checks permissions
                         serverPlayer.interactionManager.tryBreakBlock(position);
                     }

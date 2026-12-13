@@ -24,7 +24,8 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.BLUE_SAPPHIRE_SWORD);
 
         getOrCreateTagBuilder(ItemTags.PICKAXES)
-                .add(ModItems.BLUE_SAPPHIRE_PICKAXE);
+                .add(ModItems.BLUE_SAPPHIRE_PICKAXE)
+                .add(ModItems.BLUE_SAPPHIRE_HAMMER);
 
         getOrCreateTagBuilder(ItemTags.AXES)
                 .add(ModItems.BLUE_SAPPHIRE_AXE);
@@ -34,6 +35,14 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
         getOrCreateTagBuilder(ItemTags.HOES)
                 .add(ModItems.BLUE_SAPPHIRE_HOE);
+
+        // --- ENCHANTING (items without a vanilla category above) ---
+        getOrCreateTagBuilder(ItemTags.BOW_ENCHANTABLE)
+                .add(ModItems.SUPER_BOW);
+        // Unbreaking and Mending
+        getOrCreateTagBuilder(ItemTags.DURABILITY_ENCHANTABLE)
+                .add(ModItems.SUPER_BOW)
+                .add(ModItems.CHISEL);
 
         // --- GAMEPLAY MECHANICS ---
 

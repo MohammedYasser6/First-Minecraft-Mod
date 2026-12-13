@@ -32,10 +32,11 @@
   "block.firstmod.blue_sapphire_door": "Blue Sapphire Door",
   "block.firstmod.blue_sapphire_trapdoor": "Blue Sapphire Trapdoor",
   "block.firstmod.blue_sapphire_lamp": "Blue Sapphire Lamp",
-  "block.firstmod.super_bow": "Super Bow",
+  "item.firstmod.super_bow": "Super Bow",
   "effect.firstmod.sapphire_crystal": "Sapphire Crystal",
   "item.minecraft.potion.effect.sapphire_crystal_potion": "Sapphire Crystal Potion",
   "item.minecraft.splash_potion.effect.sapphire_crystal_potion": "Sapphire Crystal Potion",
-  "item.minecraft.lingring_potion.effect.sapphire_crystal_potion": "Sapphire Crystal Potion"
+  "item.minecraft.lingering_potion.effect.sapphire_crystal_potion": "Sapphire Crystal Potion",
+  "item.minecraft.tipped_arrow.effect.sapphire_crystal_potion": "Arrow of Sapphire Crystal"
 
 }
