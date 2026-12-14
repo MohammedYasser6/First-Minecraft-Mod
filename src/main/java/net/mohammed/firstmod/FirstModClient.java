@@ -43,6 +43,9 @@ public class FirstModClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.MAGUS_BOLT, MagusBoltRenderer::new);
         EntityRendererRegistry.register(ModEntities.BOULDER, BoulderRenderer::new);
 
+        // The windows in the door and trapdoor are see-through
+        BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getCutout(), ModBlocks.BLUE_SAPPHIRE_DOOR, ModBlocks.BLUE_SAPPHIRE_TRAPDOOR);
+
         // The Corrupted Lands
         CorruptedLandsSky.register();
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CORRUPTED_PORTAL, RenderLayer.getTranslucent());
